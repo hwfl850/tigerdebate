@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice a debate round: Tiger Debate Camp</title>
+  <meta name="description" content="A free debate round timer and a claim, warrant and impact worksheet, using the Tiger Debate Format from Tiger Debate Camp in Pensacola." />
+  <link rel="canonical" href="https://tigerdebate.com/practice.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tiger Debate Camp" />
+  <meta property="og:title" content="Practice a debate round: Tiger Debate Camp" />
+  <meta property="og:description" content="A free debate round timer and a claim, warrant and impact worksheet, using the Tiger Debate Format from Tiger Debate Camp in Pensacola." />
+  <meta property="og:url" content="https://tigerdebate.com/practice.html" />
+  <meta property="og:image" content="https://tigerdebate.com/assets/img/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tiger Debate Camp logo on a yellow note pad with the words Summer 2027" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ffe46b" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-48.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/rokkitt.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tiger Debate Camp home">
+      <img src="assets/img/logo-tdc-240.webp" alt="" width="240" height="240" />
+      <span>Tiger Debate Camp</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="practice.html" aria-current="page">Practice</a>
+      <a href="about.html">About</a>
+      <a data-instagram href="https://www.instagram.com/tigerdebate">Instagram</a>
+    </nav>
+    <a class="btn" data-register href="index.html#register">Register interest</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head pad">
+  <div class="wrap">
+    <h1>Practice a round at home.</h1>
+    <p class="lead">Pick a topic, write an argument for each side, then run the clock. All you need is one other person.</p>
+  </div>
+</section>
+
+<section class="band" id="sheet">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Write both sides.</h2>
+      <p class="lead">Fill in the claim, warrant and impact for each side. Do not skip the side you disagree with. That is the one that teaches you the most.</p>
+    </div>
+    <div class="sheet printable">
+      <div class="sheet-tools">
+        <div><label for="topic">Topic</label><input type="text" id="topic" value="Middle school should start later in the morning." /></div>
+        <button class="btn btn-line" type="button" id="new-topic">New topic</button>
+        <button class="btn btn-line" type="button" id="print-sheet">Print</button>
+        <button class="btn btn-line" type="button" id="clear-sheet">Clear</button>
+      </div>
+      <table>
+        <thead><tr><td></td><th scope="col" class="aff">Affirmative</th><th scope="col" class="neg">Negative</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><strong>Claim</strong>What you are saying</th>
+            <td class="aff" data-side="Affirmative"><textarea aria-label="Affirmative claim" rows="4"></textarea></td>
+            <td data-side="Negative"><textarea aria-label="Negative claim" rows="4"></textarea></td></tr>
+          <tr><th scope="row"><strong>Warrant</strong>Why it is true</th>
+            <td class="aff" data-side="Affirmative"><textarea aria-label="Affirmative warrant" rows="4"></textarea></td>
+            <td data-side="Negative"><textarea aria-label="Negative warrant" rows="4"></textarea></td></tr>
+          <tr><th scope="row"><strong>Impact</strong>Why it matters</th>
+            <td class="aff" data-side="Affirmative"><textarea aria-label="Affirmative impact" rows="4"></textarea></td>
+            <td data-side="Negative"><textarea aria-label="Negative impact" rows="4"></textarea></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="margin-top:1rem" id="sheet-status" role="status">What you type stays on this page. It is not saved or sent, so print it if you want to keep it.</p>
+  </div>
+</section>
+
+<section class="band rule-top" id="timer">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Run the round.</h2>
+      <p class="lead">This is the Tiger Debate Format, timed. Each side also has one minute of prep to use whenever it wants.</p>
+    </div>
+    <noscript><p>The timer needs JavaScript. The speech times are listed below, so any stopwatch will work.</p></noscript>
+    <div class="timer">
+      <div>
+        <div class="clock aff" id="clock" role="group" aria-label="Round timer">
+          <h2 id="clock-name">Affirmative opening</h2>
+          <output id="clock-time" aria-live="off">2:00</output>
+          <div class="actions">
+            <button class="btn" type="button" id="clock-start">Start</button>
+            <button class="btn btn-line" type="button" id="clock-next">Next speech</button>
+            <button class="btn btn-line" type="button" id="clock-reset">Reset this one</button>
+          </div>
+          <p id="clock-status" role="status">Up first: the affirmative makes its case.</p>
+        </div>
+        <div class="prep">
+          <h3>Prep time</h3>
+          <button class="btn" type="button" data-prep="aff" aria-pressed="false">Affirmative 1:00</button>
+          <button class="btn" type="button" data-prep="neg" aria-pressed="false" style="background:#000;border-color:#000">Negative 1:00</button>
+          <p class="small">Starting prep pauses the speech clock.</p>
+        </div>
+      </div>
+      <div>
+        <ol class="order" id="order">
+        <li class="aff"><button type="button" data-seconds="120" data-side="aff">Affirmative opening <span>2:00</span></button></li>
+        <li class="neg"><button type="button" data-seconds="120" data-side="neg">Negative opening <span>2:00</span></button></li>
+        <li class="both"><button type="button" data-seconds="120" data-side="both">Crossfire <span>2:00</span></button></li>
+        <li class="aff"><button type="button" data-seconds="90" data-side="aff">Affirmative rebuttal <span>1:30</span></button></li>
+        <li class="neg"><button type="button" data-seconds="90" data-side="neg">Negative rebuttal <span>1:30</span></button></li>
+        <li class="both"><button type="button" data-seconds="90" data-side="both">Crossfire <span>1:30</span></button></li>
+        <li class="aff"><button type="button" data-seconds="60" data-side="aff">Affirmative closing <span>1:00</span></button></li>
+        <li class="neg"><button type="button" data-seconds="60" data-side="neg">Negative closing <span>1:00</span></button></li>
+        </ol>
+        <div class="actions" style="margin-top:1.25rem;align-items:center;justify-content:space-between">
+          <label class="check"><input type="checkbox" id="sound" checked /> Beep when time is up</label>
+          <button class="btn btn-line" type="button" id="round-reset">Restart round</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <img src="assets/img/logo-tdc-240.webp" alt="" width="240" height="240" loading="lazy" />
+    <div>
+      <strong>Tiger Debate Camp</strong>
+      <p>Pensacola High School, Pensacola, FL</p>
+      <ul>
+        <li><a data-email="show" href="mailto:tigerdebatecamp@gmail.com">tigerdebatecamp@gmail.com</a></li>
+        <li><a data-instagram href="https://www.instagram.com/tigerdebate"><span data-handle>@tigerdebate</span> on Instagram</a></li>
+      </ul>
+    </div>
+    <a class="small" href="admin.html">Admin</a>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/practice.js"></script>
+</body>
+</html>
