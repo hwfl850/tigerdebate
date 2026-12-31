@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Format | Tiger Debate Camp</title>
+  <meta name="description" content="The Tiger Debate Format: eight short turns, twelve and a half minutes, with a built-in timer." />
+  <link rel="canonical" href="https://tigerdebate.com/format.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Tiger Debate Camp" />
+  <meta property="og:title" content="Format | Tiger Debate Camp" />
+  <meta property="og:description" content="The Tiger Debate Format: eight short turns, twelve and a half minutes, with a built-in timer." />
+  <meta property="og:url" content="https://tigerdebate.com/format.html" />
+  <meta property="og:image" content="https://tigerdebate.com/assets/img/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Take a side. Then take the other. Tiger Debate Camp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#b00a14" />
+  <link rel="icon" type="image/png" href="assets/img/favicon-48.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Tiger Debate Camp home">
+      <img src="assets/logo/badge.svg" alt="" width="52" height="52" />
+      <span>Tiger Debate Camp</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="format.html" aria-current="page">Format</a>
+      <a href="about.html">About</a>
+    </nav>
+    <a class="btn" data-register href="index.html#register">Get the dates</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <h1>Twelve and a half minutes.</h1>
+    <p class="lead">One round, drawn to scale. Tap any speech to run it.</p>
+  </div>
+</section>
+<section class="wrap round-wrap" aria-label="The round">
+  <div class="lanes" aria-hidden="true"><span>Affirmative</span><span>Negative</span></div>
+  <ol class="round" id="order">
+    <li class="aff" style="--at:1;--len:4"><button type="button" data-seconds="120" data-side="aff"><b class="vh">Affirmative </b>Opening<span>2:00</span></button></li>
+    <li class="neg" style="--at:5;--len:4"><button type="button" data-seconds="120" data-side="neg"><b class="vh">Negative </b>Opening<span>2:00</span></button></li>
+    <li class="both" style="--at:9;--len:4"><button type="button" data-seconds="120" data-side="both"><b class="vh"></b>Crossfire<span>2:00</span></button></li>
+    <li class="aff" style="--at:13;--len:3"><button type="button" data-seconds="90" data-side="aff"><b class="vh">Affirmative </b>Rebuttal<span>1:30</span></button></li>
+    <li class="neg" style="--at:16;--len:3"><button type="button" data-seconds="90" data-side="neg"><b class="vh">Negative </b>Rebuttal<span>1:30</span></button></li>
+    <li class="both" style="--at:19;--len:3"><button type="button" data-seconds="90" data-side="both"><b class="vh"></b>Crossfire<span>1:30</span></button></li>
+    <li class="aff" style="--at:22;--len:2"><button type="button" data-seconds="60" data-side="aff"><b class="vh">Affirmative </b>Closing<span>1:00</span></button></li>
+    <li class="neg" style="--at:24;--len:2"><button type="button" data-seconds="60" data-side="neg"><b class="vh">Negative </b>Closing<span>1:00</span></button></li>
+  </ol>
+</section>
+<section class="wrap band run" id="timer">
+        <div class="clock aff" id="clock" role="group" aria-label="Round timer">
+          <h2 id="clock-name">Affirmative opening</h2>
+          <output id="clock-time" aria-live="off">2:00</output>
+          <div class="actions">
+            <button class="btn" type="button" id="clock-start">Start</button>
+            <button class="btn btn-line" type="button" id="clock-next">Next speech</button>
+            <button class="btn btn-line" type="button" id="clock-reset">Reset this one</button>
+          </div>
+          <p id="clock-status" role="status">Up first: the affirmative makes its case.</p>
+        </div>
+        <div class="prep">
+          <h3>Prep</h3>
+          <button class="btn" type="button" data-prep="aff" aria-pressed="false">Affirmative 1:00</button>
+          <button class="btn" type="button" data-prep="neg" aria-pressed="false">Negative 1:00</button>
+                  </div>
+  <div class="actions tools">
+    <label class="check"><input type="checkbox" id="sound" checked /> Beep at zero</label>
+    <button class="btn btn-line" type="button" id="round-reset">Restart round</button>
+  </div>
+  <noscript><p>The timer needs JavaScript, but any stopwatch works.</p></noscript>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <img src="assets/logo/badge.svg" alt="" width="56" height="56" loading="lazy" />
+    <span>Pensacola, Florida</span>
+    <a data-email="show" href="mailto:tigerdebatecamp@gmail.com">tigerdebatecamp@gmail.com</a>
+    <a data-instagram href="https://www.instagram.com/tigerdebate"><span data-handle>@tigerdebate</span></a>
+    <a class="small" href="admin.html">Admin</a>
+  </div>
+</footer>
+
+
+<script src="assets/site.js"></script>
+<script src="assets/timer.js"></script>
+</body>
+</html>
