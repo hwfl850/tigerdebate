@@ -12,7 +12,7 @@ let _serverTheme   = null;
 const CONTENT_DEFAULTS = {
   headline: 'Tiger Debate Camp',
   subheadline: '',
-  contactEmail: 'tigerdebatecamp@gmail.com',
+  contactEmail: 'hello@tigerdebate.com',
   announcement: { badge: '', title: '', body: '', ctaText: '', ctaHref: '' },
   // Details of the next camp. Empty fields show as "Coming soon" on the site.
   camp: {
