@@ -5,38 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Tiger Debate Camp · Admin</title>
-  <link rel="icon" type="image/png" href="Media/favicon-tdc.png" />
+  <link rel="icon" type="image/png" href="assets/img/apple-touch-icon.png" />
 
   <style>
     @font-face {
-      font-family: 'Apercu Pro';
-      src: url("Fonts/Apercu Pro/Apercu Pro Light.otf") format('opentype');
-      font-weight: 300; font-style: normal; font-display: swap;
+      font-family: 'Rokkitt';
+      src: url("assets/fonts/rokkitt.woff2") format('woff2');
+      font-weight: 100 900; font-style: normal; font-display: swap;
     }
     @font-face {
-      font-family: 'Apercu Pro';
-      src: url("Fonts/Apercu Pro/Apercu Pro Regular.otf") format('opentype');
-      font-weight: 400; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Apercu Pro';
-      src: url("Fonts/Apercu Pro/Apercu Pro Medium.otf") format('opentype');
-      font-weight: 500; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Apercu Pro';
-      src: url("Fonts/Apercu Pro/Apercu Pro Bold.otf") format('opentype');
-      font-weight: 700; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Gelasio';
-      src: url("Fonts/Gelasio/Gelasio-SemiBold.ttf") format('truetype');
-      font-weight: 600; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: 'Gelasio';
-      src: url("Fonts/Gelasio/Gelasio-Bold.ttf") format('truetype');
-      font-weight: 700; font-style: normal; font-display: swap;
+      font-family: 'Libre Franklin';
+      src: url("assets/fonts/libre-franklin.woff2") format('woff2');
+      font-weight: 100 900; font-style: normal; font-display: swap;
     }
 
     :root {
@@ -53,8 +33,8 @@
       --border:     #e0d0d0;
       --radius:     12px;
       --radius-pill: 999px;
-      --font-body:    'Apercu Pro', 'Helvetica Neue', Arial, sans-serif;
-      --font-display: 'Gelasio', Georgia, 'Times New Roman', serif;
+      --font-body:    'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+      --font-display: 'Rokkitt', Georgia, 'Times New Roman', serif;
       --shadow:     0 8px 24px rgba(184,28,46,0.08);
       --shadow-lg:  0 16px 40px rgba(184,28,46,0.14);
       --transition: 0.25s cubic-bezier(.4,0,.2,1);
@@ -547,7 +527,7 @@
   <div id="admin-gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate-card">
       <div class="gate-logo">
-        <img src="Media/favicon-tdc.png" alt="Tiger Debate Camp" />
+        <img src="assets/img/apple-touch-icon.png" alt="Tiger Debate Camp" />
       </div>
       <h2 id="gate-title">Admin Access</h2>
       <p>Enter the admin password to edit site content.</p>
@@ -563,7 +543,7 @@
   <!-- ── Top bar ── -->
   <header class="topbar">
     <a class="brand" href="index.html">
-      <img src="Media/favicon-tdc.png" alt="TDC" />
+      <img src="assets/img/apple-touch-icon.png" alt="TDC" />
       <span>TDC Admin</span>
     </a>
     <div class="top-links">
@@ -576,7 +556,7 @@
     <div class="page-head">
       <div class="eyebrow">Site Dashboard</div>
       <h1>Content Editor</h1>
-      <p>Pick a page below to edit its content. Changes push to GitHub via Cloudflare Worker and go live in about a minute.</p>
+      <p>Pick a page below to edit its content. Saving pushes to GitHub through your Cloudflare Worker, and the site updates in about a minute.</p>
     </div>
 
     <div id="alert" class="alert" role="alert"></div>
@@ -598,22 +578,68 @@
           </span>
           <span class="page-panel-titles">
             <h2>Edit Homepage</h2>
-            <p>Hero text, announcement banner, and daily schedule — <code>index.html</code></p>
+            <p>Summer 2027 details, coaches, hero text, announcement and dates (<code>index.html</code>)</p>
           </span>
           <svg class="page-panel-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
         <div class="page-panel-body" id="panel-home-body">
 
           <div class="subcard">
+            <div class="subcard-head"><h3>Summer 2027 Camp</h3><span class="hint">Leave a field blank and the site says "coming soon"</span></div>
+            <div class="field">
+              <label for="camp-heading">Homepage headline</label>
+              <input type="text" id="camp-heading" placeholder="Tiger Debate Camp is back in summer 2027." />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="camp-dates">Dates</label>
+                <input type="text" id="camp-dates" placeholder="Coming soon" />
+              </div>
+              <div class="field">
+                <label for="camp-time">Daily hours</label>
+                <input type="text" id="camp-time" placeholder="Hidden until filled in" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="camp-location">Location</label>
+                <input type="text" id="camp-location" placeholder="Coming soon" />
+              </div>
+              <div class="field">
+                <label for="camp-grades">Grades</label>
+                <input type="text" id="camp-grades" placeholder="Coming soon" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="camp-cost">Cost</label>
+                <input type="text" id="camp-cost" placeholder="Coming soon" />
+              </div>
+              <div class="field">
+                <label for="camp-registerUrl">Registration link</label>
+                <input type="text" id="camp-registerUrl" placeholder="https://" />
+                <p class="field-help">When this is filled in, every "Register interest" button becomes "Register now" and opens this link.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-head"><h3>Coaches</h3><span class="hint">Only add people who have agreed to be listed</span></div>
+            <p class="field-help">Photo is optional. Upload the picture to the repository first, then enter its path, such as <code>assets/img/coach.webp</code>.</p>
+            <div class="row-list" id="coaches-list"></div>
+            <div style="margin-top:.75rem;"><button type="button" class="btn btn-ghost btn-sm" id="add-coach">+ Add coach</button></div>
+          </div>
+
+          <div class="subcard">
             <div class="subcard-head"><h3>Hero</h3><span class="hint">Top of the homepage</span></div>
             <div class="field">
               <label for="h-subheadline">Subheadline</label>
-              <textarea id="h-subheadline" placeholder="An intensive debate program for rising 6th–8th graders…"></textarea>
+              <textarea id="h-subheadline" placeholder="Learn to build an argument, think on your feet…"></textarea>
             </div>
             <div class="field">
               <label for="h-contactEmail">Contact email</label>
               <input type="email" id="h-contactEmail" placeholder="tigerdebatecamp@gmail.com" />
-              <p class="field-help">Used on the "Contact Us" button in the bottom CTA.</p>
+              <p class="field-help">Used in the interest form, the contact section and the footer.</p>
             </div>
           </div>
 
@@ -627,11 +653,11 @@
             </div>
             <div class="field">
               <label for="a-badge">Badge</label>
-              <input type="text" id="a-badge" placeholder="2026 Enrollment" />
+              <input type="text" id="a-badge" placeholder="Optional" />
             </div>
             <div class="field">
               <label for="a-title">Title</label>
-              <input type="text" id="a-title" placeholder="Applications Open — June 8–12" />
+              <input type="text" id="a-title" placeholder="Leave blank to hide the banner" />
             </div>
             <div class="field">
               <label for="a-body">Body</label>
@@ -644,19 +670,20 @@
               </div>
               <div class="field">
                 <label for="a-ctaHref">CTA link</label>
-                <input type="text" id="a-ctaHref" placeholder="#section-program" />
+                <input type="text" id="a-ctaHref" placeholder="#register" />
               </div>
             </div>
           </div>
 
           <div class="subcard">
             <div class="subcard-head">
-              <h3>Daily Schedule</h3>
+              <h3>Upcoming Dates</h3>
               <label class="switch" title="Show schedule section">
                 <input type="checkbox" id="t-showEvents" />
                 <span class="slider"></span>
               </label>
             </div>
+            <p class="field-help">Weekly lessons, tournaments or camp days. Shown under "Coming up" on the homepage. Hidden when empty.</p>
             <div class="row-list" id="events-list"></div>
             <div style="margin-top:.75rem;"><button type="button" class="btn btn-ghost btn-sm" id="add-event">+ Add event</button></div>
           </div>
@@ -672,7 +699,7 @@
           </span>
           <span class="page-panel-titles">
             <h2>Edit About Page</h2>
-            <p>Hero, motto, founder bio, and Instagram link — <code>about.html</code></p>
+            <p>Hero, motto, founder bio and Instagram link (<code>about.html</code>)</p>
           </span>
           <svg class="page-panel-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
@@ -683,11 +710,11 @@
             <div class="field-row">
               <div class="field">
                 <label for="ab-heroEyebrow">Eyebrow</label>
-                <input type="text" id="ab-heroEyebrow" placeholder="About Us" />
+                <input type="text" id="ab-heroEyebrow" placeholder="Optional small line above the heading" />
               </div>
               <div class="field">
                 <label for="ab-heroHeading">Heading</label>
-                <input type="text" id="ab-heroHeading" placeholder="Built by Debaters, For Debaters" />
+                <input type="text" id="ab-heroHeading" placeholder="Built by debaters, for debaters." />
               </div>
             </div>
             <div class="field">
@@ -697,15 +724,15 @@
           </div>
 
           <div class="subcard">
-            <div class="subcard-head"><h3>Motto Strip</h3><span class="hint">The crimson banner below the hero</span></div>
+            <div class="subcard-head"><h3>Motto Strip</h3><span class="hint">Beside the crest, below the hero</span></div>
             <div class="field-row">
               <div class="field">
                 <label for="ab-mottoText">Motto</label>
-                <input type="text" id="ab-mottoText" placeholder="&quot;In Utramque Partem&quot;" />
+                <input type="text" id="ab-mottoText" placeholder="In Utramque Partem" />
               </div>
               <div class="field">
                 <label for="ab-mottoSub">Subtitle</label>
-                <input type="text" id="ab-mottoSub" placeholder="On Both Sides · The motto of Tiger Debate Camp" />
+                <input type="text" id="ab-mottoSub" placeholder="On both sides. The motto of Tiger Debate Camp." />
               </div>
             </div>
           </div>
@@ -715,40 +742,40 @@
             <div class="field-row">
               <div class="field">
                 <label for="ab-founderEyebrow">Eyebrow</label>
-                <input type="text" id="ab-founderEyebrow" placeholder="The Founder" />
+                <input type="text" id="ab-founderEyebrow" placeholder="Optional small line above the heading" />
               </div>
               <div class="field">
                 <label for="ab-founderHeading">Heading</label>
-                <input type="text" id="ab-founderHeading" placeholder="Meet Henry White" />
+                <input type="text" id="ab-founderHeading" placeholder="Meet the founder." />
               </div>
             </div>
             <div class="field-row">
               <div class="field">
                 <label for="ab-founderName">Name</label>
                 <input type="text" id="ab-founderName" placeholder="Henry White" />
-                <p class="field-help">Also generates the avatar initials.</p>
+                <p class="field-help">Shown under the founder heading.</p>
               </div>
               <div class="field">
                 <label for="ab-founderRole">Role / tag</label>
-                <input type="text" id="ab-founderRole" placeholder="Founder &amp; Director · Pensacola High School" />
+                <input type="text" id="ab-founderRole" placeholder="Founder and director, Pensacola High School" />
               </div>
             </div>
             <div class="field">
-              <label for="ab-founderBio1">Bio — paragraph 1</label>
+              <label for="ab-founderBio1">Bio, paragraph 1</label>
               <textarea id="ab-founderBio1" style="min-height:110px;" placeholder="Henry White is a competitive debater at Pensacola High School…"></textarea>
             </div>
             <div class="field">
-              <label for="ab-founderBio2">Bio — paragraph 2</label>
+              <label for="ab-founderBio2">Bio, paragraph 2</label>
               <textarea id="ab-founderBio2" placeholder="The camp is run out of Pensacola High School…"></textarea>
             </div>
           </div>
 
           <div class="subcard">
-            <div class="subcard-head"><h3>Instagram</h3><span class="hint">Links on About and across the site</span></div>
+            <div class="subcard-head"><h3>Instagram</h3><span class="hint">Used in the menu, footer and contact links</span></div>
             <div class="field">
               <label for="ab-instagramHandle">Instagram handle</label>
               <input type="text" id="ab-instagramHandle" placeholder="tigerdebate" />
-              <p class="field-help">Handle only, no <code>@</code> or URL. Updates the nav link, footer link, and Follow button on the About page.</p>
+              <p class="field-help">Handle only, no <code>@</code> or URL. Updates every Instagram link on the site.</p>
             </div>
           </div>
 
@@ -763,7 +790,7 @@
           </span>
           <span class="page-panel-titles">
             <h2>Site-wide</h2>
-            <p>Section visibility toggles and Cloudflare Worker config — every page</p>
+            <p>Section visibility and Cloudflare Worker settings (every page)</p>
           </span>
           <svg class="page-panel-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
@@ -774,28 +801,28 @@
             <div class="toggle-row">
               <div class="toggle-label">
                 Announcement Banner
-                <small>Top announcement on homepage</small>
+                <small>Red banner under the homepage hero</small>
               </div>
               <label class="switch"><input type="checkbox" id="t-showAnnouncement2" /><span class="slider"></span></label>
             </div>
             <div class="toggle-row">
               <div class="toggle-label">
-                Daily Schedule
-                <small>Event list section on the homepage</small>
+                Upcoming Dates
+                <small>"Coming up" list on the homepage</small>
               </div>
               <label class="switch"><input type="checkbox" id="t-showEvents2" /><span class="slider"></span></label>
             </div>
             <div class="toggle-row">
               <div class="toggle-label">
-                Call-to-Action Banner
-                <small>Bottom CTA section on the homepage</small>
+                Register Interest Section
+                <small>Form and contact details on the homepage. When off, its buttons open an email instead.</small>
               </div>
               <label class="switch"><input type="checkbox" id="t-showCta" /><span class="slider"></span></label>
             </div>
           </div>
 
           <div class="subcard">
-            <div class="subcard-head"><h3>Cloudflare Worker Config</h3><span class="hint">GitHub push settings — stored in your browser only</span></div>
+            <div class="subcard-head"><h3>Cloudflare Worker Config</h3><span class="hint">GitHub push settings, stored in your browser only</span></div>
             <div class="field">
               <label for="cfg-workerUrl">Worker URL</label>
               <input type="url" id="cfg-workerUrl" placeholder="https://tdc-admin.YOUR-SUBDOMAIN.workers.dev" />
@@ -807,7 +834,7 @@
               <p class="field-help">Matches the <code>ADMIN_SECRET</code> environment variable set in your Cloudflare Worker.</p>
             </div>
             <button type="button" class="btn btn-navy btn-sm" id="save-config">Save Config</button>
-            <p class="field-help" style="margin-top:.5rem;">Config is saved to <code>localStorage</code> — never sent to GitHub.</p>
+            <p class="field-help" style="margin-top:.5rem;">Saved unencrypted in this browser only. Do not save it on a shared or school computer.</p>
           </div>
 
         </div>
@@ -835,25 +862,42 @@
 
     // ── Content defaults ─────────────────────────────────────────────────────
     const CONTENT_DEFAULTS = {
-      headline: 'Tiger Debate Camp',
-      subheadline: 'An intensive debate program for rising 6th–8th graders, run out of Pensacola High School by the Pensacola High Debate Team.',
-      contactEmail: 'tigerdebatecamp@gmail.com',
-      announcement: { badge: '2026 Enrollment', title: '', body: '', ctaText: '', ctaHref: '' },
-      events: [],
-      about: {
-        heroEyebrow: 'About Us',
-        heroHeading: 'Built by Debaters, For Debaters',
-        heroBody: 'Tiger Debate Camp was founded at Pensacola High School to give rising middle schoolers the same skills that high school debate competitors spend years developing — compressed into five powerful days.',
-        mottoText: '"In Utramque Partem"',
-        mottoSub: 'On Both Sides · The motto of Tiger Debate Camp',
-        founderEyebrow: 'The Founder',
-        founderHeading: 'Meet Henry White',
-        founderName: 'Henry White',
-        founderRole: 'Founder & Director · Pensacola High School',
-        founderBio1: 'Henry White is a competitive debater at Pensacola High School and the founder of Tiger Debate Camp. Drawing on his own experience in high school debate, Henry created the camp to open the world of structured argumentation to younger students. He designed the Tiger Debate Format to give beginners a competitive framework that is rigorous enough to teach real skills while accessible enough for first-time competitors.',
-        founderBio2: 'The camp is run out of Pensacola High School by the Pensacola High Debate Team, with the goal of growing a new generation of strong communicators and critical thinkers in the Pensacola community.',
-        instagramHandle: 'tigerdebate',
+      "headline": "Tiger Debate Camp",
+      "subheadline": "Learn to build an argument, think on your feet and speak in front of a room. This summer we are planning our biggest camp yet, with professional coaches. Dates are coming soon.",
+      "contactEmail": "tigerdebatecamp@gmail.com",
+      "announcement": {
+        "badge": "",
+        "title": "",
+        "body": "",
+        "ctaText": "",
+        "ctaHref": ""
       },
+      "camp": {
+        "season": "Summer 2027",
+        "heading": "Tiger Debate Camp is back in summer 2027.",
+        "dates": "",
+        "time": "",
+        "location": "",
+        "grades": "",
+        "cost": "",
+        "registerUrl": ""
+      },
+      "coaches": [],
+      "events": [],
+      "about": {
+        "heroEyebrow": "",
+        "heroHeading": "Built by debaters, for debaters.",
+        "heroBody": "Tiger Debate Camp was founded at Pensacola High School to give younger students the skills that high school debaters spend years developing.",
+        "mottoText": "In Utramque Partem",
+        "mottoSub": "On both sides. The motto of Tiger Debate Camp.",
+        "founderEyebrow": "",
+        "founderHeading": "Meet the founder.",
+        "founderName": "Henry White",
+        "founderRole": "Founder and director, Pensacola High School",
+        "founderBio1": "Henry White is a competitive debater at Pensacola High School and the founder of Tiger Debate Camp. Drawing on his own experience in high school debate, Henry created the camp to open structured argument to younger students. He designed the Tiger Debate Format so beginners get a real competition: strict enough to teach real skills, simple enough for a first-time debater.",
+        "founderBio2": "The camp is run out of Pensacola High School by the Pensacola High Debate Team. The goal is to grow a new generation of strong speakers and careful thinkers in the Pensacola community.",
+        "instagramHandle": "tigerdebate"
+      }
     };
     const THEME_DEFAULTS = { showEvents: true, showCta: true, showAnnouncement: true };
 
@@ -926,6 +970,8 @@
           const data = await res.json();
           if (data?.content) {
             Object.assign(state.content, data.content);
+            if (data.content.camp) state.content.camp = Object.assign({}, CONTENT_DEFAULTS.camp, data.content.camp);
+            if (!Array.isArray(state.content.coaches)) state.content.coaches = [];
             if (data.content.about) state.content.about = Object.assign({}, CONTENT_DEFAULTS.about, data.content.about);
           }
           if (data?.theme) Object.assign(state.theme, data.theme);
@@ -943,6 +989,36 @@
       $id('a-body').value    = a.body    || '';
       $id('a-ctaText').value = a.ctaText || '';
       $id('a-ctaHref').value = a.ctaHref || '';
+    }
+
+    const CAMP_FIELDS = ['heading', 'dates', 'time', 'location', 'grades', 'cost', 'registerUrl'];
+    function renderCampFields() {
+      CAMP_FIELDS.forEach(k => { $id('camp-' + k).value = state.content.camp[k] || ''; });
+    }
+
+    function renderCoaches() {
+      const list = $id('coaches-list');
+      if (!state.content.coaches.length) {
+        list.innerHTML = '<div class="empty">No coaches listed yet. The site says they will be introduced as they are confirmed.</div>';
+        return;
+      }
+      const last = state.content.coaches.length - 1;
+      list.innerHTML = state.content.coaches.map((p, idx) => `
+        <div class="row-item event-row" data-idx="${idx}">
+          <div class="row-fields">
+            <input type="text" data-k="name"  aria-label="Coach name"       placeholder="Name"             value="${escAttr(p.name  || '')}" />
+            <input type="text" data-k="role"  aria-label="Coach role"       placeholder="Role or title"    value="${escAttr(p.role  || '')}" />
+            <input type="text" data-k="bio"   aria-label="Coach background" placeholder="Short background" value="${escAttr(p.bio   || '')}" />
+            <input type="text" data-k="photo" aria-label="Coach photo path" placeholder="Photo path (optional)" value="${escAttr(p.photo || '')}" />
+          </div>
+          <div class="row-actions">
+            <div class="reorder">
+              <button type="button" data-move="up"   aria-label="Move up"   ${idx === 0    ? 'disabled' : ''}>↑</button>
+              <button type="button" data-move="down" aria-label="Move down" ${idx === last ? 'disabled' : ''}>↓</button>
+            </div>
+            <button type="button" class="btn btn-danger" data-remove>Remove</button>
+          </div>
+        </div>`).join('');
     }
 
     function renderAboutFields() {
@@ -1014,7 +1090,7 @@
     async function workerPush(path, base64Content, message) {
       const cfg = loadConfig();
       if (!cfg.workerUrl || !cfg.workerSecret) {
-        throw new Error('Cloudflare Worker not configured. Open Site-wide → Worker Config and save your Worker URL and secret.');
+        throw new Error('Cloudflare Worker not configured. Open Site-wide, then Worker Config, and save your Worker URL and secret.');
       }
       const res = await fetch(cfg.workerUrl, {
         method: 'POST',
@@ -1039,6 +1115,10 @@
         ctaText: $id('a-ctaText').value.trim(),
         ctaHref: $id('a-ctaHref').value.trim(),
       };
+      CAMP_FIELDS.forEach(k => { state.content.camp[k] = $id('camp-' + k).value.trim(); });
+      state.content.coaches = state.content.coaches
+        .map(p => ({ name: (p.name || '').trim(), role: (p.role || '').trim(), bio: (p.bio || '').trim(), photo: (p.photo || '').trim() }))
+        .filter(p => p.name);
       // Events from DOM
       const rows = $id('events-list').querySelectorAll('.row-item[data-idx]');
       state.content.events = Array.from(rows).map(row => ({
@@ -1075,7 +1155,8 @@
       try {
         const payload = JSON.stringify({ content: state.content, theme: state.theme }, null, 2);
         await workerPush(CONTENT_PATH, b64encode(payload), 'chore: update site content via admin');
-        markClean('Pushed — live in ~1 min');
+        setSaving(false);
+        markClean('Pushed. Live in about 1 min');
         showAlert('success', '✓ Content pushed to GitHub. The site will update in about a minute.');
       } catch (err) {
         setSaving(false);
@@ -1157,6 +1238,28 @@
       });
     }
 
+    // ── Wire up coaches list ─────────────────────────────────────────────────
+    function initCoachesList() {
+      const list = $id('coaches-list');
+      const coaches = () => state.content.coaches;
+      $id('add-coach').addEventListener('click', () => {
+        coaches().push({ name: '', role: '', bio: '', photo: '' });
+        renderCoaches(); markDirty();
+      });
+      list.addEventListener('click', e => {
+        const row = e.target.closest('[data-idx]');
+        if (!row) return;
+        const idx = Number(row.dataset.idx);
+        if (e.target.closest('[data-remove]')) { coaches().splice(idx, 1); renderCoaches(); markDirty(); return; }
+        const move = e.target.closest('[data-move]');
+        if (move && swap(coaches(), idx, move.dataset.move === 'up' ? idx - 1 : idx + 1)) { renderCoaches(); markDirty(); }
+      });
+      list.addEventListener('input', e => {
+        const row = e.target.closest('[data-idx]');
+        if (row && e.target.dataset.k) { coaches()[Number(row.dataset.idx)][e.target.dataset.k] = e.target.value; markDirty(); }
+      });
+    }
+
     // ── Sync paired toggles ──────────────────────────────────────────────────
     function syncTogglePair(id1, id2) {
       $id(id1).addEventListener('change', () => { $id(id2).checked = $id(id1).checked; markDirty(); });
@@ -1167,11 +1270,14 @@
     async function initAdmin() {
       await fetchServerContent();
       renderHomeFields();
+      renderCampFields();
+      renderCoaches();
       renderAboutFields();
       renderToggles();
       renderEvents();
       initAccordion();
       initEventsList();
+      initCoachesList();
 
       // Sync the two announcement toggles (Home panel + Site-wide panel)
       syncTogglePair('t-showAnnouncement', 't-showAnnouncement2');
