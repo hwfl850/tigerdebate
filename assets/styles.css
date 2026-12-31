@@ -28,7 +28,7 @@ h3 { font-size: 1.9rem; line-height: 1; }
 a { color: inherit; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.wrap { max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+.wrap { padding-inline: var(--gutter); }
 .band { padding-block: var(--band); }
 .lead { font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.35; font-weight: 500; max-width: 30rem; text-wrap: pretty; }
 .small { font-size: 1rem; }
@@ -88,8 +88,9 @@ a:hover { text-decoration-thickness: 3px; }
 .notice strong { font: 900 1.5rem/1 var(--head); }
 
 /* Pick a side */
-.duel-top { padding-block: var(--band) clamp(1.75rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: end; justify-content: space-between; }
-.duel-top h2 { max-width: 17ch; width: 100%; }
+.duel-top { padding-block: var(--band) clamp(1.75rem, 3vw, 2.5rem); display: grid; grid-template-columns: 1fr auto; gap: 1.25rem 2rem; align-items: end; }
+.duel-top h2 { max-width: 17ch; grid-column: 1 / -1; }
+@media (max-width: 620px) { .duel-top { grid-template-columns: 1fr; justify-items: start; } }
 .duel-halves { display: grid; grid-template-columns: 1fr 1fr; min-height: 29rem; background: linear-gradient(90deg, var(--red) 50%, var(--black) 50%); transition: grid-template-columns .45s cubic-bezier(.7, 0, .2, 1); }
 .half { padding: clamp(1.75rem, 4vw, 3.5rem) var(--gutter); color: var(--white); background: var(--black); min-width: 0; position: relative; }
 .half.aff { background: var(--red); }
