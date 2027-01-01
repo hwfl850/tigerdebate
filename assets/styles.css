@@ -119,9 +119,14 @@ a:hover { text-decoration-thickness: 3px; }
 .last img { width: 100%; height: clamp(22rem, 62vw, 50rem); object-fit: cover; object-position: 40% 60%; }
 .last .line { padding-block: var(--band) clamp(1.75rem, 3vw, 2.5rem); }
 .last h2 { max-width: 17ch; }
-.last blockquote { margin: 0 auto; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-.last blockquote p { font: 900 clamp(2rem, 4.2vw, 4rem)/.92 var(--head); letter-spacing: -.012em; max-width: 22ch; text-wrap: balance; }
-.last cite { display: block; font-style: normal; margin-top: 1rem; }
+.proof { display: grid; grid-template-columns: repeat(3, 1fr); }
+.proof > * { margin: 0; padding: clamp(2rem, 4vw, 4rem) var(--gutter); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
+.proof blockquote p { font: 900 clamp(2rem, 2.9vw, 3.4rem)/.95 var(--head); letter-spacing: -.01em; text-wrap: balance; }
+.proof cite, .proof small { font: 400 1rem/1.4 var(--body); }
+.proof .stat { background: var(--black); color: var(--white); }
+.proof .stat p { font-size: clamp(1.2rem, 1.5vw, 1.5rem); line-height: 1.35; font-weight: 500; max-width: 24ch; }
+.proof b { display: block; font: 900 clamp(6rem, 11vw, 13rem)/.8 var(--head); margin-bottom: 1.25rem; }
+@media (max-width: 900px) { .proof { grid-template-columns: 1fr; } .proof blockquote p { font-size: 2.5rem; } .proof b { font-size: 8.5rem; } }
 
 /* Coaches, once they are named */
 .coach-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2rem; padding-block: 0 var(--band); }
